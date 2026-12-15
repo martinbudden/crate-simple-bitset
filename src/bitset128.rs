@@ -1,16 +1,17 @@
 use core::fmt;
 use core::ops::{BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor, BitXorAssign, Index};
+
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
-#[cfg(feature = "serde")]
-use {
-    postcard::experimental::max_size::MaxSize,
-    serde::{Deserialize, Serialize},
-};
 
 /// A memory-efficient 128-bit set for embedded environments.
 #[derive(Clone, Copy, Debug, Ord, PartialOrd, Eq, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct BitSet128(u64, u64);
 
 impl BitSet128 {
@@ -478,7 +479,9 @@ mod test_traits {
     fn is_normal<T: Sized + Send + Sync + Unpin>() {}
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + MaxSize + for<'a> Deserialize<'a>>() {}
+    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
@@ -487,6 +490,8 @@ mod test_traits {
         is_full::<BitSet128>();
         #[cfg(feature = "serde")]
         is_serde::<BitSet128>();
+        #[cfg(feature = "postcard")]
+        is_postcard::<BitSet128>();
         #[cfg(feature = "storage")]
         is_storage::<BitSet128>();
         is_normal::<BitSet128Iter>();

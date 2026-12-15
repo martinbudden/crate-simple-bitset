@@ -1,9 +1,11 @@
 [alias]
 # Run using: 'cargo check-serde'
 check-serde = "check --no-default-features --features serde --target x86_64-unknown-linux-gnu"
+check-postcard = "check --no-default-features --features postcard --target x86_64-unknown-linux-gnu"
 check-storage = "check --no-default-features --features storage --target x86_64-unknown-linux-gnu"
 
 test-serde = "test --no-default-features --features serde --target x86_64-unknown-linux-gnu"
+test-postcard = "test --no-default-features --features postcard --target x86_64-unknown-linux-gnu"
 test-storage = "test --no-default-features --features storage --target x86_64-unknown-linux-gnu"
 
 # Continuous Integration
