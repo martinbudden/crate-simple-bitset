@@ -5,7 +5,7 @@ use core::ops::{BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor, BitXorAssign, 
 use ::serde::{Deserialize, Serialize};
 #[cfg(feature = "postcard")]
 use postcard::experimental::max_size::MaxSize;
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 use sequential_storage::map::PostcardValue;
 
 /// A memory-efficient 64-bit set for embedded environments.
@@ -23,7 +23,7 @@ impl BitSet64 {
     }
 }
 
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 impl PostcardValue<'_> for BitSet64 {}
 
 impl Default for BitSet64 {
@@ -392,7 +392,7 @@ mod test_traits {
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
     #[cfg(feature = "postcard")]
     fn is_postcard<T: MaxSize>() {}
-    #[cfg(feature = "storage")]
+    #[cfg(feature = "sequential-storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
     #[test]
@@ -402,7 +402,7 @@ mod test_traits {
         is_serde::<BitSet64>();
         #[cfg(feature = "postcard")]
         is_postcard::<BitSet64>();
-        #[cfg(feature = "storage")]
+        #[cfg(feature = "sequential-storage")]
         is_storage::<BitSet64>();
         is_normal::<BitSet64Iter>();
     }

@@ -25,7 +25,7 @@ rustc_version = "0.4.1"
 default = []
 serde = ["dep:serde"]
 postcard = ["dep:postcard", "serde"]
-storage = ["dep:sequential-storage", "serde"]
+sequential-storage = ["dep:sequential-storage", "serde"]
 
 [dependencies]
 serde = { version = "1.0.230", default-features = false, features = ["derive"], optional = true }

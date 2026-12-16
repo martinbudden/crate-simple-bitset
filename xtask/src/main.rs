@@ -25,11 +25,11 @@ fn run_ci_pipeline() {
         ("check", &["--no-default-features"]),
         ("check", &["--no-default-features", "--features", "serde"]),
         ("check", &["--no-default-features", "--features", "postcard"]),
-        ("check", &["--no-default-features", "--features", "storage"]),
+        ("check", &["--no-default-features", "--features", "sequential-storage"]),
         ("test", &[]),
         ("test", &["--no-default-features", "--features", "serde"]),
         ("test", &["--no-default-features", "--features", "postcard"]),
-        ("test", &["--no-default-features", "--features", "storage"]),
+        ("test", &["--no-default-features", "--features", "sequential-storage"]),
         ("doc", &["--no-deps"]),
         ("publish", &["--dry-run"]),
     ];

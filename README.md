@@ -1,6 +1,6 @@
 # `simple-bitset` Rust Crate<br>[![Crates.io](https://img.shields.io/crates/v/simple-bitset.svg)](https://crates.io/crates/simple-bitset) [![Documentation](https://docs.rs/simple-bitset/badge.svg)](https://docs.rs/simple-bitset) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT) ![open source](https://badgen.net/badge/open/source/blue?icon=github)
 
-Simple `no-std` compatible 64-bit and 128-bit bitsets for embedded applications".
+Simple `no-std` 64-bit and 128-bit bitsets for embedded applications".
 
 1. `BitSet64` - for storing up to 64 bits.
 2. `BitSet128` - for storing up to 128 bits.
